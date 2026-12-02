@@ -4,6 +4,10 @@ from shiboken6 import wrapInstance
 
 import maya.OpenMayaUI as omu
 
+def get_main_maya_win():
+    main_win = omu.MQtUtil.mainWindow()
+    return wrapInstance(int(main_win), QtWidgets.QWidget)
+
 #TODO: Research code & needed tools
 
 #Code will:
