@@ -9,6 +9,7 @@ import maya.OpenMayaUI as omu
 #Code will:
 #Position Model at origin
 #Animate a camera around the model at chosen framerate
+
 #Render Animation
 #Save images and final turntable to chosen file path
 #Create a custom UI w/ Pyside6 for finetuning of turntable
@@ -17,8 +18,22 @@ import maya.OpenMayaUI as omu
 #Input fields/dropdowns for frames and fps
 #Input for file location/name
 #Create Button
+
+#Fighting for my life but I can do it!
 class TurntableGUI(QtWidgets.QDialog):
 
     def __init__(self):
         super().__init__()
+        self.setWindowTitle("Generate Turntable")
+        self.create_layout()
+        self.create_connections()
 
+
+    def create_layout(self):
+        self.main_lay = QtWidgets.QVBoxLayout()
+
+
+
+        self.setLayout(self.main_lay)
+
+        @QtCore.Slot()
