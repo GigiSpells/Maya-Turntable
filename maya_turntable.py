@@ -47,6 +47,9 @@ class TurntableGUI(QtWidgets.QDialog):
 
         self.form_layout = QtWidgets.QFormLayout()
 
+        self.object_le = QtWidgets.QLineEdit()
+        self.form_layout.addRow("Object:", self.object_le)
+
         self.frames_le = QtWidgets.QLineEdit()
         self.form_layout.addRow("Frames:", self.frames_le)
 
@@ -59,12 +62,16 @@ class TurntableGUI(QtWidgets.QDialog):
 
     @QtCore.Slot()
     def create(self):
-        self.turntable.create
+        #print("object")
+        self.turntable.obj = self.object_le.text()
+
+        self.turntable.create()
 
 
 class Turntable():
 
     def __init__(self):
+        self.obj = ""
         self.frames = 180
 
 
@@ -81,8 +88,11 @@ class Turntable():
 # Later I will need to let the user input/select their object
 # Shift+E sets keyframe for rotation channels or S for all channels
     def create_rotation(self, object):
-        cmds.setKeyframe(object)
-        cmds.rotate(object, rotateY=365)
+        cmds.select(object)
+        # cmds.setKeyframe(object)
+        # cmds.rotate(object, rotateY=365)
+
+# 
 
     def create(self):
-        self.create_rotation()
+        self.create_rotation(self.obj)
