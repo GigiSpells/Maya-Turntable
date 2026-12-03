@@ -12,7 +12,6 @@ def get_main_maya_win():
 
 #Code will:
 #Position Model at origin
-#Animate a camera around the model at chosen framerate
 
 #Render Animation
 #Save images and final turntable to chosen file path
@@ -21,7 +20,7 @@ def get_main_maya_win():
 #Checkbox for Centering Model
 #Input fields/dropdowns for frames and fps
 #Input for file location/name
-#Create Button
+
 
 #Fighting for my life but I can do it!
 class TurntableGUI(QtWidgets.QDialog):
@@ -62,7 +61,6 @@ class TurntableGUI(QtWidgets.QDialog):
 
     @QtCore.Slot()
     def create(self):
-        #print("object")
         self.turntable.obj = self.object_le.text()
 
         self.turntable.create()
@@ -73,9 +71,10 @@ class Turntable():
     def __init__(self):
         self.obj = ""
         self.frames = 180
+        self.fps = 24
+        self.length_seconds = (self.frames / self.fps)
 
 
-# Later I will need to let the user input/select their object
     def create_rotation(self, object):
         cmds.setAttr(f"{object}.rotateY", 0)
         cmds.setKeyframe([object], attribute='rotateY', time=['0sec'])
