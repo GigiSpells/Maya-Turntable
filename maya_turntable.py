@@ -28,25 +28,38 @@ class TurntableGUI(QtWidgets.QDialog):
 
     def __init__(self):
         super().__init__()
+        self.turntable = Turntable()
         self.setWindowTitle("Generate Turntable")
+        self.resize(300,200)
         self.create_layout()
         self.create_connections()
 
 
     def create_layout(self):
         self.main_lay = QtWidgets.QVBoxLayout()
-
-
+        self.create_btn = QtWidgets.QPushButton("Create")
+        self.main_lay.addWidget(self.create_btn)
 
         self.setLayout(self.main_lay)
 
 
+    def create_connections(self):
+        self.create_btn.clicked.connect(self.create)
+
+    #@QtCore.Slot()
+    #def create(self):
+        #self.turntable.create
+
 class Turntable():
 
     def __init__(self):
-        self.idk = self
+        self.object = self
+
 
 #this method will take an object and animate its rotation
-    def rotate(object):
+    def create_rotation(self, object):
         cmds.setKeyframe(object)
         cmds.rotate(object, rotateY=365)
+
+    #def create(self):
+        #self.create_rotation()
