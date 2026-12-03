@@ -75,24 +75,14 @@ class Turntable():
         self.frames = 180
 
 
-#somehow, this method will either:
-# move a camera around an object
-# OR
-# rotate an object
-# and create a keyframe at the point of 0 rotateY and 365 rotateY
-# After running this method, I should be able to press "play" in Maya
-# And then see the animation for the turntable
-
-# This method currently accepts an object as a parameter
-# Which it will use in the rotate and setKeyframe commands
 # Later I will need to let the user input/select their object
-# Shift+E sets keyframe for rotation channels or S for all channels
     def create_rotation(self, object):
-        cmds.select(object)
-        # cmds.setKeyframe(object)
-        # cmds.rotate(object, rotateY=365)
+        cmds.setAttr(f"{object}.rotateY", 0)
+        cmds.setKeyframe([object], attribute='rotateY', time=['0sec'])
 
-# 
+        cmds.setAttr(f"{object}.rotateY", -365)
+        cmds.setKeyframe([object], attribute='rotateY', time=['1sec'])
+
 
     def create(self):
         self.create_rotation(self.obj)
