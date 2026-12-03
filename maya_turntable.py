@@ -18,7 +18,7 @@ def get_main_maya_win():
 #Create a custom UI w/ Pyside6 for finetuning of turntable
 
 #Checkbox for Centering Model
-#Input fields/dropdowns for frames and fps
+
 #Input for file location/name
 
 
@@ -50,7 +50,12 @@ class TurntableGUI(QtWidgets.QDialog):
         self.form_layout.addRow("Object:", self.object_le)
 
         self.frames_le = QtWidgets.QLineEdit()
+        self.frames_le.setPlaceholderText(f'{self.turntable.frames}')
         self.form_layout.addRow("Frames:", self.frames_le)
+
+        self.fps_le = QtWidgets.QLineEdit()
+        self.fps_le.setPlaceholderText(f'{self.turntable.fps}')
+        self.form_layout.addRow("FPS:", self.fps_le)
 
         self.main_lay.addLayout(self.form_layout)
 
@@ -62,6 +67,8 @@ class TurntableGUI(QtWidgets.QDialog):
     @QtCore.Slot()
     def create(self):
         self.turntable.obj = self.object_le.text()
+        self.turntable.frames = self.frames_le.text()
+        self.turntable.fps = self.fps_le.text()
 
         self.turntable.create()
 
@@ -72,7 +79,7 @@ class Turntable():
         self.obj = ""
         self.frames = 180
         self.fps = 24
-        self.length_seconds = (self.frames / self.fps)
+        self.length_sec = (self.frames / self.fps)
 
 
     def create_rotation(self, object):
@@ -80,7 +87,7 @@ class Turntable():
         cmds.setKeyframe([object], attribute='rotateY', time=['0sec'])
 
         cmds.setAttr(f"{object}.rotateY", -365)
-        cmds.setKeyframe([object], attribute='rotateY', time=['1sec'])
+        cmds.setKeyframe([object], attribute='rotateY', time=[f'{self.length_sec}sec'])
 
 
     def create(self):
