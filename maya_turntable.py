@@ -8,17 +8,15 @@ def get_main_maya_win():
     main_win = omu.MQtUtil.mainWindow()
     return wrapInstance(int(main_win), QtWidgets.QWidget)
 
-#TODO: Research code & needed tools
+
+#TODO:
+#email professor about "import maya.cmds" and "maya.OpenMayaUI could not be resolved"
 
 #Code will:
-#Position Model at origin
 
 #Render Animation
 #Save images and final turntable to chosen file path
 #Create a custom UI w/ Pyside6 for finetuning of turntable
-
-#Checkbox for Centering Model
-
 #Input for file location/name
 
 
@@ -67,8 +65,11 @@ class TurntableGUI(QtWidgets.QDialog):
     @QtCore.Slot()
     def create(self):
         self.turntable.obj = self.object_le.text()
-        self.turntable.frames = self.frames_le.text()
-        self.turntable.fps = self.fps_le.text()
+        self.turntable.frames = int(self.frames_le.text())
+        self.turntable.fps = int(self.fps_le.text())
+        #Add code that forces use of default values upon invalid input
+        #No input currently causes error
+        self.turntable.length_sec = (self.turntable.frames / self.turntable.fps)
 
         self.turntable.create()
 
@@ -77,10 +78,11 @@ class Turntable():
 
     def __init__(self):
         self.obj = ""
-        self.frames = 180
+        self.frames = 120
         self.fps = 24
         self.length_sec = (self.frames / self.fps)
-
+        # Write code that actually changes the fps in Maya
+        # (figure out how to do that)
 
     def create_rotation(self, object):
         cmds.setAttr(f"{object}.rotateY", 0)
@@ -88,6 +90,7 @@ class Turntable():
 
         cmds.setAttr(f"{object}.rotateY", -365)
         cmds.setKeyframe([object], attribute='rotateY', time=[f'{self.length_sec}sec'])
+        print(self.length_sec)
 
 
     def create(self):
