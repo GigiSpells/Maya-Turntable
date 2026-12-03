@@ -57,9 +57,9 @@ class TurntableGUI(QtWidgets.QDialog):
         self.create_btn.clicked.connect(self.create)
 
 
-    #@QtCore.Slot()
-    #def create(self):
-        #self.turntable.create
+    @QtCore.Slot()
+    def create(self):
+        self.turntable.create
 
 
 class Turntable():
@@ -68,10 +68,21 @@ class Turntable():
         self.frames = 180
 
 
-#this method will take an object and animate its rotation
+#somehow, this method will either:
+# move a camera around an object
+# OR
+# rotate an object
+# and create a keyframe at the point of 0 rotateY and 365 rotateY
+# After running this method, I should be able to press "play" in Maya
+# And then see the animation for the turntable
+
+# This method currently accepts an object as a parameter
+# Which it will use in the rotate and setKeyframe commands
+# Later I will need to let the user input/select their object
+# Shift+E sets keyframe for rotation channels or S for all channels
     def create_rotation(self, object):
         cmds.setKeyframe(object)
         cmds.rotate(object, rotateY=365)
 
-    #def create(self):
-        #self.create_rotation()
+    def create(self):
+        self.create_rotation()
