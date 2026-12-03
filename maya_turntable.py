@@ -40,4 +40,13 @@ class TurntableGUI(QtWidgets.QDialog):
 
         self.setLayout(self.main_lay)
 
-        @QtCore.Slot()
+
+class Turntable():
+
+    def __init__(self):
+        self.idk = self
+
+#this method will take an object and animate its rotation
+    def rotate(object):
+        cmds.setKeyframe(object)
+        cmds.rotate(object, rotateY=365)
