@@ -51,31 +51,38 @@ class TurntableGUI(QtWidgets.QDialog):
         self.frames_le.setPlaceholderText(f'{self.turntable.frames}')
         self.form_layout.addRow("Frames:", self.frames_le)
 
-        self.fps_le = QtWidgets.QLineEdit()
-        self.fps_le.setPlaceholderText(f'{self.turntable.fps}')
-        self.form_layout.addRow("FPS:", self.fps_le)
+        self.fps_cmbobx = QtWidgets.QComboBox()
+        self.fps_cmbobx.addItems(["15","24","25","30","48","50","60"])
+        self.fps_cmbobx.setCurrentIndex(1)
+        self.form_layout.addRow("FPS:", self.fps_cmbobx)
+
+        # self.fps_le = QtWidgets.QLineEdit()
+        # self.fps_le.setPlaceholderText(f'{self.turntable.fps}')
+        # self.form_layout.addRow("FPS:", self.fps_le)
 
         self.main_lay.addLayout(self.form_layout)
 
 
     def create_connections(self):
         self.create_btn.clicked.connect(self.create)
-
+  
 
     @QtCore.Slot()
     def create(self):
         self.turntable.obj = self.object_le.text()
 
-        #put this into its own method probably to clean it up
+        #put this into its own method?
         self.frames_le_txt = self.frames_le.text()
         if self.frames_le_txt.isnumeric(): 
             self.turntable.frames = int(self.frames_le.text())
         else: self.turntable.frames = self.turntable.frames
 
-        self.fps_le_txt = self.fps_le.text()
-        if self.fps_le_txt.isnumeric():
-            self.turntable.fps = int(self.fps_le.text())
-        else: self.turntable.fps = self.turntable.fps
+        self.turntable.fps = int(self.fps_cmbobx.currentText())
+
+        # self.fps_le_txt = self.fps_le.text()
+        # if self.fps_le_txt.isnumeric():
+        #     self.turntable.fps = int(self.fps_le.text())
+        # else: self.turntable.fps = self.turntable.fps
 
         self.turntable.length_sec = (self.turntable.frames / self.turntable.fps)
 
@@ -90,9 +97,11 @@ class Turntable():
         self.fps = 24
         self.length_sec = (self.frames / self.fps)
         # Write code that actually changes the fps in Maya
-        # (figure out how to do that)
+        # Maya uses codes to refer to certain standard fps (annoyinggg)
 
     def create_rotation(self, object):
+        #cmds.currentUnit(time ='ntsc')
+
         cmds.setAttr(f"{object}.rotateY", 0)
         cmds.setKeyframe([object], attribute='rotateY', time=['0sec'])
 
