@@ -65,10 +65,18 @@ class TurntableGUI(QtWidgets.QDialog):
     @QtCore.Slot()
     def create(self):
         self.turntable.obj = self.object_le.text()
-        self.turntable.frames = int(self.frames_le.text())
-        self.turntable.fps = int(self.fps_le.text())
-        #Add code that forces use of default values upon invalid input
-        #No input currently causes error
+
+        #put this into its own method probably to clean it up
+        self.frames_le_txt = self.frames_le.text()
+        if self.frames_le_txt.isnumeric(): 
+            self.turntable.frames = int(self.frames_le.text())
+        else: self.turntable.frames = self.turntable.frames
+
+        self.fps_le_txt = self.fps_le.text()
+        if self.fps_le_txt.isnumeric():
+            self.turntable.fps = int(self.fps_le.text())
+        else: self.turntable.fps = self.turntable.fps
+
         self.turntable.length_sec = (self.turntable.frames / self.turntable.fps)
 
         self.turntable.create()
