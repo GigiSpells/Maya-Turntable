@@ -12,12 +12,11 @@ def get_main_maya_win():
 #TODO:
 #email professor about "import maya.cmds" and "maya.OpenMayaUI could not be resolved"
 
-#Code will:
-
 #Render Animation
 #Save images and final turntable to chosen file path
 #Create a custom UI w/ Pyside6 for finetuning of turntable
 #Input for file location/name
+#idk if I even need to do all that. do more research ig
 
 
 #Fighting for my life but I can do it!
@@ -56,6 +55,10 @@ class TurntableGUI(QtWidgets.QDialog):
         self.fps_cmbobx.setCurrentIndex(1)
         self.form_layout.addRow("FPS:", self.fps_cmbobx)
 
+        #Add a linear animation checkbox
+        #Relevant code in Turntable() will straighten the graph for the
+        #rotation animation
+
         self.main_lay.addLayout(self.form_layout)
 
 
@@ -80,7 +83,8 @@ class TurntableGUI(QtWidgets.QDialog):
 
 
 time_unit = {"15": "game", "24": "film", "25": "pal", "30": "ntsc",
-          "48": "show", "50": "palf", "60": "ntscf",}
+            "48": "show", "50": "palf", "60": "ntscf",}
+
 
 class Turntable():
 
@@ -90,15 +94,20 @@ class Turntable():
         self.fps = "24"
         self.length_sec = (self.frames / int(self.fps))
 
+
     def create_rotation(self, object):
         cmds.currentUnit(time = time_unit[f"{self.fps}"])
 
         cmds.setAttr(f"{object}.rotateY", 0)
         cmds.setKeyframe([object], attribute='rotateY', time=['0sec'])
 
-        cmds.setAttr(f"{object}.rotateY", -365)
+        cmds.setAttr(f"{object}.rotateY", -364)
         cmds.setKeyframe([object], attribute='rotateY', time=[f'{self.length_sec}sec'])
         print(self.length_sec)
+
+        #add code that straightens out animation graph for linear timing
+        #selectKey(addTo=key time=0, time=self.frames, (object)_rotateY)?? *selects the two keys in the graph? maybe?*
+        #keyTangent(inTangentType=linear, outTangentType=linear) *straightens the graph*
 
 
     def create(self):
