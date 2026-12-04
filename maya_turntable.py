@@ -56,10 +56,6 @@ class TurntableGUI(QtWidgets.QDialog):
         self.fps_cmbobx.setCurrentIndex(1)
         self.form_layout.addRow("FPS:", self.fps_cmbobx)
 
-        # self.fps_le = QtWidgets.QLineEdit()
-        # self.fps_le.setPlaceholderText(f'{self.turntable.fps}')
-        # self.form_layout.addRow("FPS:", self.fps_le)
-
         self.main_lay.addLayout(self.form_layout)
 
 
@@ -71,7 +67,6 @@ class TurntableGUI(QtWidgets.QDialog):
     def create(self):
         self.turntable.obj = self.object_le.text()
 
-        #put this into its own method?
         self.frames_le_txt = self.frames_le.text()
         if self.frames_le_txt.isnumeric(): 
             self.turntable.frames = int(self.frames_le.text())
@@ -79,28 +74,24 @@ class TurntableGUI(QtWidgets.QDialog):
 
         self.turntable.fps = int(self.fps_cmbobx.currentText())
 
-        # self.fps_le_txt = self.fps_le.text()
-        # if self.fps_le_txt.isnumeric():
-        #     self.turntable.fps = int(self.fps_le.text())
-        # else: self.turntable.fps = self.turntable.fps
-
         self.turntable.length_sec = (self.turntable.frames / self.turntable.fps)
 
         self.turntable.create()
 
+
+time_unit = {"15": "game", "24": "film", "25": "pal", "30": "ntsc",
+          "48": "show", "50": "palf", "60": "ntscf",}
 
 class Turntable():
 
     def __init__(self):
         self.obj = ""
         self.frames = 120
-        self.fps = 24
-        self.length_sec = (self.frames / self.fps)
-        # Write code that actually changes the fps in Maya
-        # Maya uses codes to refer to certain standard fps (annoyinggg)
+        self.fps = "24"
+        self.length_sec = (self.frames / int(self.fps))
 
     def create_rotation(self, object):
-        #cmds.currentUnit(time ='ntsc')
+        cmds.currentUnit(time = time_unit[f"{self.fps}"])
 
         cmds.setAttr(f"{object}.rotateY", 0)
         cmds.setKeyframe([object], attribute='rotateY', time=['0sec'])
